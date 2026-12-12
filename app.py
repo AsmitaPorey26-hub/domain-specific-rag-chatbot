@@ -7,7 +7,11 @@ st.caption("Upload domain PDFs (course notes, manuals, policies) and ask grounde
 
 with st.sidebar:
     st.header("Configuration")
-    api_key = st.text_input("Gemini API Key", type="password", placeholder="Paste AIza... key here")
+    api_key = st.sidebar.text_input(
+    "Gemini API Key",
+    value=st.secrets.get("GEMINI_API_KEY", ""),
+    type="password"
+)
     uploaded_files = st.file_uploader("Upload PDF Documents", type=["pdf"], accept_multiple_files=True)
     process_btn = st.button("Process Documents", type="primary", use_container_width=True)
 
